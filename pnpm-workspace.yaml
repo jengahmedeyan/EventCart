@@ -5,12 +5,32 @@ packages:
 # One place for every external version. Packages refer to these with "catalog:".
 # All versions are exact (no ^ or ~). Checked against the npm registry on 2026-12-07.
 catalog:
+  '@confluentinc/kafka-javascript': 1.11.1
   '@types/node': 26.6.11
   pino: 10.4.0
+  testcontainers: 12.2.2
   turbo: 2.11.14
   typescript: 7.0.2
   vitest: 5.1.2
   zod: 4.6.7
+
+# Install scripts are blocked unless listed here (pnpm 10+). Each entry is a deliberate decision.
+allowBuilds:
+  # Downloads the prebuilt librdkafka binding for the running Node version. Without it the
+  # client loads a binary built for another Node ABI and fails with NODE_MODULE_VERSION errors.
+  '@confluentinc/kafka-javascript': true
+  # Pulled in by Testcontainers (ssh2 = Docker over SSH, which we do not use). Their scripts only
+  # build optional native speed-ups or print notices; the JavaScript fallbacks are used instead.
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
+
+# Known and accepted: tar 7.5.x (high-severity advisories, fixed only in 8.x) comes in through
+# @confluentinc/kafka-javascript -> @mapbox/node-pre-gyp. It runs once, at install time, to unpack
+# the official binary downloaded over HTTPS from Confluent's GitHub release. Overriding tar to 8.x
+# does NOT work (tested 2026-12-07): node-pre-gyp 2.0.3 uses tar's streaming API, which 8.x
+# removed, and the install fails with "extract needs input or file". Revisit when node-pre-gyp
+# supports tar 8. See docs/08-risks.md.
 
 # Never resolve a range to a version published less than a day ago.
 minimumReleaseAge: 1440
