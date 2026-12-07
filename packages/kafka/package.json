@@ -1,0 +1,33 @@
+{
+  "name": "@eventcart/kafka",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Thin layer over @confluentinc/kafka-javascript: EventCart producer and consumer defaults, the murmur2 partitioner, header helpers.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "vitest run test/integration --testTimeout=90000 --hookTimeout=180000"
+  },
+  "dependencies": {
+    "@confluentinc/kafka-javascript": "catalog:",
+    "@eventcart/contracts": "workspace:*",
+    "@eventcart/logger": "workspace:*"
+  },
+  "devDependencies": {
+    "@eventcart/testing": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
