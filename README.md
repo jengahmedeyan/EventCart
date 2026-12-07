@@ -4,7 +4,7 @@ A small event-driven e-commerce system for learning Apache Kafka, sagas, the tra
 and inbox, and reliable event processing. The design is in [docs/](docs/README.md). Each phase has
 a guide in [docs/phases/](docs/phases/).
 
-**Status:** Phase 2 (monorepo, infrastructure, contracts, logging) is complete.
+**Status:** Phase 3 (Kafka fundamentals: the lab, `@eventcart/kafka`, `@eventcart/testing`) is done and waiting for approval.
 
 ## Requirements
 
@@ -24,6 +24,9 @@ pnpm infra:up        # Kafka, PostgreSQL, Kafka UI; waits until healthy (about 1
 pnpm infra:verify    # checks topics and database isolation
 
 pnpm demo:phase2     # builds and parses messages, with correlated JSON logs
+
+pnpm test:integration  # Kafka in Testcontainers (Docker required, about 30 s)
+pnpm lab setup         # the Phase 3 Kafka lab: see docs/phases/phase-03.md
 ```
 
 Kafka UI: <http://localhost:8080>. Kafka from your machine: `localhost:9092`. From containers: `kafka:19092`.
@@ -32,8 +35,8 @@ PostgreSQL: `localhost:5432`, with one database and one user per service (passwo
 ## Layout
 
 ```text
-apps/       one folder per service (from Phase 3)
-packages/   contracts, config, logger (kafka, observability, testing come later)
+apps/       kafka-lab (Phase 3); one folder per service from Phase 4
+packages/   contracts, config, logger, kafka, testing (observability comes in Phase 12)
 infra/      Docker Compose, Postgres init, Kafka topic script
 scripts/    helper scripts
 docs/       design, phase guides
@@ -49,10 +52,11 @@ docs/       design, phase guides
   services, scripts, tests. Changes to logging propagate without reimplementation.
 - **`@eventcart/config`** — Configuration validation. Fail-fast startup with all problems listed at once,
   no printed values.
-
-Phase 3 adds **`@eventcart/kafka`** (client conventions: partition keys, retry topics, group naming) and
-**`@eventcart/testing`** (Testcontainers setup, test helpers). This structure prevents code duplication,
-circular imports, and enforces contract compliance at compile time.
+- **`@eventcart/kafka`** — The Kafka client with our producer and consumer defaults (idempotent producer,
+  `acks=all`, the Java-compatible murmur2 partitioner, manual commits, cooperative rebalancing), `publish`,
+  `commitMessage` and consumer lag. Retry and dead-letter handling are added in Phase 8.
+- **`@eventcart/testing`** — A real Kafka broker in Testcontainers (the same image as compose), `waitFor`
+  and `uniqueName` for integration tests.
 
 ## Commands
 
@@ -61,10 +65,11 @@ circular imports, and enforces contract compliance at compile time.
 | `pnpm build` | Compile every package (Turborepo, cached) |
 | `pnpm typecheck` | Type-check sources and tests |
 | `pnpm test:unit` | Unit tests |
-| `pnpm test:integration` | Integration tests (Testcontainers, from Phase 3) |
+| `pnpm test:integration` | Integration tests (Testcontainers; Docker required) |
 | `pnpm test:e2e` | End-to-end tests (from Phase 7) |
 | `pnpm infra:up` / `infra:down` | Start / stop the infrastructure (data is kept) |
 | `pnpm infra:reset` | Stop and **delete all data** |
 | `pnpm infra:logs` | Follow container logs |
 | `pnpm infra:verify` | Check topics and database permissions |
 | `pnpm kafka <tool> [args]` | Run a Kafka CLI tool in the broker container, e.g. `pnpm kafka topics --list` |
+| `pnpm lab <command>` | The Phase 3 Kafka lab (`setup`, `produce`, `consume`, `status`, `grow`, `partitioner`, `reset`) |

@@ -190,7 +190,7 @@ partitions, and none across topics.
 | The producer can reorder on retries | Prevented by `enable.idempotence=true` (librdkafka keeps order with up to 5 in-flight requests when it is on). |
 | The outbox relay could reorder | Exactly one active relay per service (advisory lock), reading rows by sequence number. |
 | Retry topics and DLT replay reorder | Handled by tombstones, cancel-before-request, state checks and version checks. |
-| Partitioner differences | librdkafka's default partitioner (`consistent_random`, CRC32) is different from the Java client's (murmur2). We set `partitioner: murmur2_random` so that messages produced from Kafka UI or the CLI land on the same partition as ours. *(To verify in Phase 3.)* |
+| Partitioner differences | librdkafka's default partitioner (`consistent_random`, CRC32) is different from the Java client's (murmur2). We set `partitioner: murmur2_random` so that messages produced from Kafka UI or the CLI land on the same partition as ours. **Verified in Phase 3** (`pnpm lab partitioner` and an integration test against the Java console producer). |
 
 ## 3.6 Why we do not use Kafka transactions
 

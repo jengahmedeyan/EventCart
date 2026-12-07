@@ -15,8 +15,8 @@ asynchronous communication, eventual consistency and reliable event processing.
 | [08-risks.md](08-risks.md) | Architectural risks and how we handle them |
 | [phases/](phases/) | One guide per phase: concepts, commands, likely errors, exercises |
 
-Status: **Phase 2 (monorepo, infrastructure, contracts, logging) done, waiting for approval.**
-Guide: [phases/phase-02.md](phases/phase-02.md).
+Status: **Phase 3 (Kafka fundamentals) done, waiting for approval.** Phase 2 was approved.
+Guides: [phases/phase-02.md](phases/phase-02.md), [phases/phase-03.md](phases/phase-03.md).
 
 Rules we keep throughout:
 

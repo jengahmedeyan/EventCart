@@ -4,8 +4,8 @@
 
 Checked against the npm registry, Docker Hub and nodejs.org on **2026-12-07**. "Published" means
 the version exists and is the current stable release. "**Verified**" means we installed it and ran
-it together with the rest of the stack (Phase 2: Node 26.14.0, pnpm 12.26.0, Docker Desktop 29.6.2
-on Windows 11). The status column is updated as each phase adds components.
+it together with the rest of the stack (Phases 2 and 3: Node 26.14.0, pnpm 12.26.0, Docker Desktop
+29.6.2 on Windows 11). The status column is updated as each phase adds components.
 
 | Component | Version to pin | Status | Notes |
 |---|---|---|---|
@@ -20,10 +20,10 @@ on Windows 11). The status column is updated as each phase adds components.
 | jose | 6.3.0 | Published | Signs dev JWTs (script) and verifies them (gateway + services). EdDSA. |
 | Zod | 4.6.7 | **Verified** | |
 | Pino | 10.4.0 | **Verified** | |
-| @confluentinc/kafka-javascript | 1.11.1 (librdkafka 2.16.0) | **Connects from Node 26 / Windows** to our broker (scratch test, Phase 2) | ⚠ Its install script **must be allowed** to run: it downloads the native binary for the running Node version. With scripts blocked, you get a binary for the wrong Node version (`NODE_MODULE_VERSION 137 ... requires 147`). ⚠ Its installer depends on `tar` 7.5.x, which has published advisories (fixed in 8.x, outside its `^7` range). It is used only at install time; we decide on an override in Phase 3. Not yet tested in Linux containers. |
+| @confluentinc/kafka-javascript | 1.11.1 (librdkafka 2.16.0) | **Verified** (Phase 3: producer, consumer groups, manual commits, admin, Node 26 / Windows) | ⚠ Its install script **must be allowed** (`allowBuilds` in `pnpm-workspace.yaml`): it downloads the native binary for the running Node version. Blocked, you get a binary for the wrong Node version (`NODE_MODULE_VERSION 137 ... requires 147`). ⚠ Its installer uses `tar` 7.5.x (high advisories, fixed only in 8.x). An override to `tar` 8 **breaks the install**, so we accept it: see [08-risks.md](08-risks.md) #19b. We use the KafkaJS-style API with librdkafka property names. Not yet tested in Linux containers (Phase 4). |
 | Prisma (`prisma`, `@prisma/client`, `@prisma/adapter-pg`) | **7.10.1** | Published | ⚠ npm's `latest` tag currently points to **8.0.0-rc.40**, a release candidate. `pnpm add prisma` would install it. We pin 7.10.1. |
 | Vitest | 5.1.2 | **Verified** | Requires Node `^22.12 \|\| ^24 \|\| >=26` (fine) |
-| Testcontainers (`testcontainers`, `@testcontainers/kafka`, `@testcontainers/postgresql`) | 12.2.2 | Published | |
+| Testcontainers (`testcontainers`, `@testcontainers/postgresql`) | 12.2.2 | `testcontainers` **Verified** (Phase 3) | We do **not** use `@testcontainers/kafka`: it only starts Confluent's `cp-kafka` image. `@eventcart/testing` starts the same `apache/kafka:4.3.2` image as compose with `GenericContainer`. The build scripts of its optional native dependencies (`ssh2`, `cpu-features`, `protobufjs`) are denied; the JavaScript fallbacks work. `@testcontainers/postgresql` arrives in Phase 4. |
 | OpenTelemetry (`@opentelemetry/api`, `sdk-node`, `exporter-prometheus`, …) | 1.10.0 / 0.302.0 | Published | Exact set chosen in Phase 12 |
 | Apache Kafka (image `apache/kafka`) | 4.3.2 | **Verified** (single KRaft node) | KRaft only (ZooKeeper was removed in 4.0). 4.4.0 appeared in the last few days; we take the mature patch release and revisit in Phase 13. Alpine-based image with bash; CLI tools in `/opt/kafka/bin`. |
 | PostgreSQL (image `postgres`) | `18.7-bookworm` | **Verified** | 19.0 is brand new; 18.x is mature and what Prisma 7 targets. Postgres 18 images store data under `/var/lib/postgresql/18/docker`; the volume is mounted on `/var/lib/postgresql`. |
