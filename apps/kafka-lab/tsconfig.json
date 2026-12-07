@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // The lab is never compiled: Node 26 runs the .ts files directly (type stripping), so imports
+    // name the .ts file. tsc only type-checks.
+    "noEmit": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src"]
+}

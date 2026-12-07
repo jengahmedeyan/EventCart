@@ -1,0 +1,21 @@
+{
+  "name": "@eventcart/kafka-lab",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Phase 3 hands-on Kafka experiments: keys and partitions, consumer groups, commits and crashes, growing a topic, the partitioner check.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lab": "node src/cli.ts"
+  },
+  "dependencies": {
+    "@eventcart/config": "workspace:*",
+    "@eventcart/kafka": "workspace:*",
+    "@eventcart/logger": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

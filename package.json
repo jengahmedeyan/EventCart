@@ -19,7 +19,8 @@
     "infra:logs": "docker compose --env-file infra/.env -f infra/compose.yaml logs -f",
     "infra:verify": "node scripts/verify-infra.mjs",
     "kafka": "node scripts/kafka-cli.mjs",
-    "demo:phase2": "node scripts/phase2-demo.ts"
+    "demo:phase2": "node scripts/phase2-demo.ts",
+    "lab": "node apps/kafka-lab/src/cli.ts"
   },
   "devDependencies": {
     "@eventcart/contracts": "workspace:*",

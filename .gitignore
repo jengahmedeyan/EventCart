@@ -5,6 +5,9 @@ coverage/
 *.log
 *.tsbuildinfo
 
+# Kafka lab ledgers (Phase 3)
+.lab-state/
+
 # Real environment files hold secrets. Only *.env.example files are committed.
 .env
 *.env
