@@ -1,0 +1,16 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One place for every external version. Packages refer to these with "catalog:".
+# All versions are exact (no ^ or ~). Checked against the npm registry on 2026-12-07.
+catalog:
+  '@types/node': 26.6.11
+  pino: 10.4.0
+  turbo: 2.11.14
+  typescript: 7.0.2
+  vitest: 5.1.2
+  zod: 4.6.7
+
+# Never resolve a range to a version published less than a day ago.
+minimumReleaseAge: 1440

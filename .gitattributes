@@ -1,0 +1,5 @@
+# Normalise line endings in the repository.
+* text=auto eol=lf
+
+# Shell scripts run inside Linux containers: a Windows CRLF breaks them ("bad interpreter: /bin/bash^M").
+*.sh text eol=lf

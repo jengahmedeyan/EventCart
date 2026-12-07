@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Real environment files hold secrets. Only *.env.example files are committed.
+.env
+*.env
+!*.env.example
+
+# Generated keys (dev JWT signing key, Phase 4)
+.keys/
+
+# Personal Claude Code settings
+.claude/settings.local.json
