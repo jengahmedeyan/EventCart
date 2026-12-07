@@ -1,0 +1,21 @@
+{
+  "messageId": "00000000-0000-4000-8000-000000000001",
+  "type": "ProductCreated",
+  "version": 1,
+  "occurredAt": "2026-12-07T10:15:30.123Z",
+  "correlationId": "3b2a1908-7f6e-4d5c-ab4a-39281706f5e4",
+  "causationId": "http-request-7c1e",
+  "aggregateId": "0d9e8f7a-6b5c-4d3e-9f1a-2b3c4d5e6f70",
+  "aggregateVersion": 1,
+  "producer": "product-service",
+  "data": {
+    "productId": "0d9e8f7a-6b5c-4d3e-9f1a-2b3c4d5e6f70",
+    "name": "Mechanical keyboard",
+    "description": "Tenkeyless, brown switches",
+    "price": {
+      "amountMinor": 8999,
+      "currency": "EUR"
+    },
+    "active": true
+  }
+}
