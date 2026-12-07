@@ -3,31 +3,31 @@
 ## 6.1 Versions
 
 Checked against the npm registry, Docker Hub and nodejs.org on **2026-12-07**. "Published" means
-the version exists and is the current stable release. "Verified" means we installed and ran it
-together with the rest of the stack. **Almost nothing is verified yet**: Phase 2 installs
-everything, builds and runs tests, and updates this table.
+the version exists and is the current stable release. "**Verified**" means we installed it and ran
+it together with the rest of the stack (Phase 2: Node 26.14.0, pnpm 12.26.0, Docker Desktop 29.6.2
+on Windows 11). The status column is updated as each phase adds components.
 
 | Component | Version to pin | Status | Notes |
 |---|---|---|---|
-| Node.js | **26.14.0** (Active LTS "Lithium") | Published | Your machine has 24.22.1, which is now *Maintenance* LTS. Install 26 (e.g. with `fnm` or `nvm-windows`). Docker images use `node:26.14.0-bookworm-slim`. |
-| pnpm | 12.26.0 | Published | Pinned via `packageManager` in `package.json` (Corepack). Your machine has 12.15.0. |
-| Turborepo (`turbo`) | 2.11.14 | Published | |
-| TypeScript | 7.0.2 (fallback 6.0.3) | Published, **compatibility unverified** | 7.x is the new native compiler. We use `tsc` only to type-check and build, so it should be fine. If any tool breaks with it, we pin 6.0.3 and note why. |
+| Node.js | **26.14.0** (Active LTS "Lithium") | **Verified** | Your machine has 24.22.1, which is now *Maintenance* LTS. Install 26 (e.g. with `fnm` or `nvm-windows`). Docker images will use `node:26.14.0-bookworm-slim`. Runs `.ts` scripts directly (type stripping), used by `pnpm demo:phase2`. |
+| pnpm | 12.26.0 | **Verified** | Pinned in `package.json` (`packageManager`). External versions live in the `catalog:` of `pnpm-workspace.yaml`. Your machine has 12.15.0. Node 25+ no longer ships Corepack, so install pnpm with `npm install -g pnpm@12.26.0`. |
+| Turborepo (`turbo`) | 2.11.14 | **Verified** | |
+| TypeScript | 7.0.2 | **Verified** (build + typecheck, `nodenext`, `erasableSyntaxOnly`) | The fallback to 6.0.3 was not needed. |
 | Fastify | 5.12.8 | Published | |
 | @fastify/swagger / @fastify/swagger-ui | 9.9.5 / 6.1.5 | Published | |
 | @fastify/rate-limit | 11.3.0 | Published | Gateway |
 | @fastify/http-proxy | 11.7.2 | Published | Gateway |
 | jose | 6.3.0 | Published | Signs dev JWTs (script) and verifies them (gateway + services). EdDSA. |
-| Zod | 4.6.7 | Published | |
-| Pino | 10.4.0 | Published | |
-| @confluentinc/kafka-javascript | 1.11.1 (bundles librdkafka 2.16.0) | **Loads on Node 24 / Windows** (tested today in a scratch folder) | Not yet tested on Node 26 or in Linux containers. Last published 2026-12-03, so it is actively maintained. |
+| Zod | 4.6.7 | **Verified** | |
+| Pino | 10.4.0 | **Verified** | |
+| @confluentinc/kafka-javascript | 1.11.1 (librdkafka 2.16.0) | **Connects from Node 26 / Windows** to our broker (scratch test, Phase 2) | ⚠ Its install script **must be allowed** to run: it downloads the native binary for the running Node version. With scripts blocked, you get a binary for the wrong Node version (`NODE_MODULE_VERSION 137 ... requires 147`). ⚠ Its installer depends on `tar` 7.5.x, which has published advisories (fixed in 8.x, outside its `^7` range). It is used only at install time; we decide on an override in Phase 3. Not yet tested in Linux containers. |
 | Prisma (`prisma`, `@prisma/client`, `@prisma/adapter-pg`) | **7.10.1** | Published | ⚠ npm's `latest` tag currently points to **8.0.0-rc.40**, a release candidate. `pnpm add prisma` would install it. We pin 7.10.1. |
-| Vitest | 5.1.2 | Published | Requires Node `^22.12 \|\| ^24 \|\| >=26` (fine) |
+| Vitest | 5.1.2 | **Verified** | Requires Node `^22.12 \|\| ^24 \|\| >=26` (fine) |
 | Testcontainers (`testcontainers`, `@testcontainers/kafka`, `@testcontainers/postgresql`) | 12.2.2 | Published | |
 | OpenTelemetry (`@opentelemetry/api`, `sdk-node`, `exporter-prometheus`, …) | 1.10.0 / 0.302.0 | Published | Exact set chosen in Phase 12 |
-| Apache Kafka (image `apache/kafka`) | 4.3.2 | Published | KRaft only (ZooKeeper was removed in 4.0). 4.4.0 appeared in the last few days; we take the mature patch release and revisit in Phase 13. |
-| PostgreSQL (image `postgres`) | 18.7 | Published | 19.0 is brand new; 18.x is mature and what Prisma 7 targets. |
-| Kafka UI | `kafbat/kafka-ui:v1.5.1` | Published | ⚠ The original `provectuslabs/kafka-ui` is **no longer maintained**. Kafbat is the maintained fork by the same authors. |
+| Apache Kafka (image `apache/kafka`) | 4.3.2 | **Verified** (single KRaft node) | KRaft only (ZooKeeper was removed in 4.0). 4.4.0 appeared in the last few days; we take the mature patch release and revisit in Phase 13. Alpine-based image with bash; CLI tools in `/opt/kafka/bin`. |
+| PostgreSQL (image `postgres`) | `18.7-bookworm` | **Verified** | 19.0 is brand new; 18.x is mature and what Prisma 7 targets. Postgres 18 images store data under `/var/lib/postgresql/18/docker`; the volume is mounted on `/var/lib/postgresql`. |
+| Kafka UI | `kafbat/kafka-ui:v1.5.1` | **Verified** | ⚠ The original `provectuslabs/kafka-ui` is **no longer maintained**. Kafbat is the maintained fork by the same authors. |
 | Consumer lag exporter | `redpandadata/kminion:v2.6.1` | Published, choice to confirm in Phase 12 | ⚠ Lightbend's `kafka-lag-exporter` is archived. KMinion works with any Kafka (not only Redpanda). Alternative: `danielqsj/kafka-exporter`. |
 | Jaeger | `jaegertracing/jaeger:2.23.0` | Published | Jaeger v2 accepts OTLP directly |
 | Prometheus, Grafana | `prom/prometheus` v3.x, `grafana/grafana` 13.x | Exact tags chosen in Phase 12 | |
@@ -50,7 +50,7 @@ and a CI-like `pnpm turbo run build test` after every upgrade.
 | Rate limiting | In-memory per gateway instance | Redis-backed | With 2 gateway instances, each enforces the limit separately, so the effective limit doubles. Acceptable locally. **Redis is the documented fix** if we ever run several gateways. Not added now. |
 | Databases | One PostgreSQL server, one database + one user per service | One server per service | Much lighter on a laptop. The isolation is still enforced by permissions. In production, separate servers would also separate load and failures. |
 | Monorepo | pnpm workspaces + Turborepo | Nx, separate repos | Simple and fast, with cached builds. Risk: shared contracts tempt us to deploy everything in lockstep; see the schema-evolution rules. |
-| Running TypeScript | `tsc` build for Docker and production; for development we will try Node 26's built-in type stripping (`node --watch src/main.ts`), with `tsx` as the fallback | ts-node | Decided in Phase 2 after testing, because type stripping does not support every TypeScript feature (enums, for example) and Prisma's generated code must work with it. |
+| Running TypeScript | **Packages and services are compiled with `tsc` to `dist/`**, and imports resolve to `dist`. Small scripts (`scripts/*.ts`) run directly with Node 26 type stripping. `erasableSyntaxOnly` is on, so all code stays strippable. | Source-level imports with a loader (`tsx`), ts-node | Decided in Phase 2: one build path that works the same in Node, Vitest and Docker. Costs a build step, which Turborepo caches. Whether services use `node --watch` on `dist/` or type stripping in development is decided in Phase 4, together with Prisma's generated client. |
 | Tracing | OpenTelemetry SDK; trace context in Kafka headers, captured into the outbox row | Vendor agents | A standard. Kafka spans for the Confluent client probably need manual instrumentation; we check in Phase 12. |
 
 ## 6.3 Deliberately not used (until a concrete problem needs it)

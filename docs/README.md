@@ -13,8 +13,10 @@ asynchronous communication, eventual consistency and reliable event processing.
 | [06-technology.md](06-technology.md) | Technology choices, pinned versions, verification status and trade-offs |
 | [07-roadmap.md](07-roadmap.md) | The 13 phases and what you can run at the end of each |
 | [08-risks.md](08-risks.md) | Architectural risks and how we handle them |
+| [phases/](phases/) | One guide per phase: concepts, commands, likely errors, exercises |
 
-Status: **Phase 1 (architecture) done, waiting for approval.** No code exists yet.
+Status: **Phase 2 (monorepo, infrastructure, contracts, logging) done, waiting for approval.**
+Guide: [phases/phase-02.md](phases/phase-02.md).
 
 Rules we keep throughout:
 
